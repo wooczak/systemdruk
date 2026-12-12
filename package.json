@@ -15,6 +15,7 @@
     "@iconify-json/arcticons": "^1.2.53",
     "@iconify-json/ep": "^1.2.3",
     "@iconify-json/mdi": "^1.2.3",
+    "@splidejs/splide": "^4.1.4",
     "@supabase/supabase-js": "^2.108.1",
     "astro": "^7.4.13",
     "astro-breadcrumbs": "^3.4.0",

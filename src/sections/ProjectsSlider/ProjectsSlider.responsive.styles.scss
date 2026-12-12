@@ -1,83 +1,31 @@
 @use '../../styles/mixins' as *;
 
 .projects-slider {
-    @include tablet {
-        padding-inline: 0;
-        /* make sure the section itself does not scroll so the indicator stays visible */
-        overflow: visible;
-        position: relative;
-    }
-}
+  @include tablet {
+    padding-inline: 1rem;
 
-#projects-slider {
-    @include tablet {
-        gap: 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        scroll-snap-type: x mandatory;
+    &:not(.is-initialized) {
+      .splide__list {
+        gap: 1rem;
+      }
 
-        &::-webkit-scrollbar {
-            display: none;
-        }
+      .project-container {
+        flex-basis: 100%;
+      }
     }
+  }
 }
 
 .project-container {
+  &__heading {
     @include tablet {
-        flex: 0 0 100vw;
-        width: 100vw;
-        min-width: 100vw;
-        scroll-snap-align: start;
-        padding: 1rem;
+      font-size: 2rem;
     }
+  }
 
-    &__heading {
-        @include tablet {
-            font-size: 2rem;
-        }
-    }
-
-    &__description {
-        @include tablet {
-            font-size: 16px;
-        }
-    }
-}
-
-/* Mobile / tablet indicator */
-.projects-slider__mobile-indicator {
+  &__description {
     @include tablet {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: 0.75rem;
-        width: 90%;
-        height: 8px;
-        display: block;
-        background: rgba(0, 0, 0, 0.06);
-        border-radius: 6px;
-        padding: 2px;
-        z-index: 10;
+      font-size: 16px;
     }
-
-    &__bar {
-        @include tablet {
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
-            background: var(--blue-primary, #0b66ff);
-            border-radius: 6px;
-            transition: left 120ms linear, width 120ms linear;
-        }
-    }
-}
-
-/* ensure slider has bottom padding so indicator doesn't overlap content */
-.projects-slider {
-    @include tablet {
-        padding-bottom: 3rem;
-    }
+  }
 }

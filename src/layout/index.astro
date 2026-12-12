@@ -15,7 +15,7 @@ import Footer from "../components/Footer/Footer.astro";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>System Druk</title>
   </head>
-  <body>
+  <body id="top">
     <Navigation />
     <slot />
     <Footer />
@@ -101,6 +101,12 @@ import Footer from "../components/Footer/Footer.astro";
     background-color: var(--bg-color);
     scroll-behavior: smooth;
     overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
 

@@ -1,31 +1,87 @@
 @use '../../styles/mixins' as *;
 
+.splide.projects-slider {
+  visibility: visible;
+}
+
 .projects-slider {
   overflow: hidden;
   width: 100%;
-  user-select: none; // prevents text highlight during drag
-  -webkit-user-select: none;
 
-  &__arrow-container {
-    margin-top: 2rem;
+  &:not(.is-initialized) {
+    .splide__track {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .splide__list {
+      gap: 4rem;
+    }
+
+    .project-container {
+      flex: 0 0 calc((100% - 4rem) / 2);
+      scroll-snap-align: start;
+    }
+
+    .projects-slider__controls {
+      display: none;
+    }
+  }
+
+  &__controls {
+    margin-top: 1.5rem;
+  }
+
+  &__navigation {
     display: flex;
     gap: 1rem;
     justify-content: flex-end;
     align-items: center;
+    margin-top: 1rem;
+  }
+
+  .splide__arrows {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .splide__arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--blue-primary);
+  }
+
+  .splide__progress {
+    height: 4px;
+    background: var(--grey-primary-with-opacity);
+  }
+
+  .splide__progress__bar {
+    height: 100%;
+    background: var(--blue-primary);
+  }
+
+  .splide__pagination {
+    position: static;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .splide__pagination__page {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid var(--blue-primary);
+    border-radius: 50%;
+  }
+
+  .splide__pagination__page.is-active {
+    background: var(--blue-primary);
   }
 }
 
-#projects-slider {
-  position: relative;
-  display: flex;
-  gap: 4rem;
-  will-change: transform;
-}
-
 .project-container {
-  // Two cards fill the viewport; third sits just beyond the right edge
-  flex: 0 0 calc((100% - 4rem) / 2);
-  width: calc((100% - 4rem) / 2);
   position: relative;
 
   &__image-container {
@@ -36,7 +92,7 @@
 
   &__image {
     width: 100%;
-    height: 70vh;
+    height: 40vh;
     object-fit: cover;
     display: block;
   }

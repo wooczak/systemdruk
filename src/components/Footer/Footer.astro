@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import offerColumns from "../Navigation/navigation.data";
 import "./Footer.styles.scss";
 import "./Footer.responsive.styles.scss";
 ---
@@ -28,16 +29,6 @@ import "./Footer.responsive.styles.scss";
       </ul>
     </div>
     <div>
-      <h6>Oferta</h6>
-      <ul>
-        <li><a href={`${import.meta.env.BASE_URL}/oferta/wizytowki-system-druk-krakow`}>Wizytówki</a></li>
-        <li><a href={`${import.meta.env.BASE_URL}/oferta/ulotki-system-druk-krakow`}>Ulotki</a></li>
-        <li><a href={`${import.meta.env.BASE_URL}/oferta/teczki-firmowe-system-druk-krakow`}>Teczki</a></li>
-        <li><a href={`${import.meta.env.BASE_URL}/oferta/katalogi-szyte-system-druk-krakow`}>Katalogi</a></li>
-        <li><a href={`${import.meta.env.BASE_URL}/oferta/kalendarze-system-druk-krakow`}>Kalendarze</a></li>
-      </ul>
-    </div>
-    <div>
       <h6>Dokumenty</h6>
       <ul>
         <li>Polityka prywatności</li>
@@ -45,6 +36,28 @@ import "./Footer.responsive.styles.scss";
         <li>Przygotowanie pliku do druku</li>
       </ul>
     </div>
+    <div class="footer__offer">
+      <h6>Oferta</h6>
+      <div class="footer__offer-list">
+        {
+          offerColumns.map((column) => (
+            <div class="footer__offer-category">
+              <h6 class="footer__offer-heading">{column.category}</h6>
+              <ul>
+                {column.links.map((link) => (
+                  <li><a href={`${import.meta.env.BASE_URL}${link.href}`}>{link.text}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
   </div>
   <p class="footer__copyright">&copy; 2026 systemdruk.pl</p>
 </footer>
+
+<a href="#top" class="footer__back-to-top">
+  <Icon name="mdi:arrow-up" size="24" aria-hidden="true" />
+  <span>Wróć na górę</span>
+</a>

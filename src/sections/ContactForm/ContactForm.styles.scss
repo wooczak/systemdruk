@@ -58,8 +58,16 @@
   }
 
   &__contact-details {
+    &-image {
+      width: 100px;
+      height: 105px;
+      object-fit: cover;
+    }
     &-heading {
-      font-weight: 600;
+      color: var(--blue-primary);
+      font-weight: 400;
+      font-size: 1.2rem;
+      line-height: 1.25;
     }
     &-figure {
       display: flex;
@@ -69,6 +77,11 @@
     }
 
     &-figcaption {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-self: stretch;
+
       h5 {
         font-size: 1.5rem;
         font-weight: 600;

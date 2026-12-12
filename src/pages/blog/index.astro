@@ -49,43 +49,41 @@ const posts = allPosts.map((post) => ({
     </div>
     <h1 class="all-blog-posts-page__heading">Ze świata druku</h1>
     <div class="all-blog-posts-page__categories">
+      <p class="all-blog-posts-page__filter-text">Przefiltruj posty przez kategorie</p>
       <SecondaryButton
         title="Wszystkie artykuły"
         active={true}
         dataCategory="all"
       />
-      {
-        [...new Set(posts.flatMap((post) => post.data.categories))].map(
-          (category) => (
-            <SecondaryButton title={category} dataCategory={category} />
-          )
-        )
-      }
+
+      {[...new Set(posts.flatMap((post) => post.data.categories))].map(
+        (category) => (
+          <SecondaryButton title={category} dataCategory={category} />
+        ),
+      )}
     </div>
     <div class="all-blog-posts">
-      {
-        posts.map((post) => (
-          <a href={import.meta.env.BASE_URL + "/blog/" + post.data.slug}>
-            <div
-              class="blog-post-container"
-              data-categories={post.data.categories.join(",")}
-            >
-              <Image
-                class="blog-post__image"
-                alt={post.data.slug}
-                width="100"
-                height="200"
-                src={import.meta.env.BASE_URL + post.data.img_url}
-              />
-              <div>
-                <h3 class="blog-post__title">{post.data.title}</h3>
-                <p class="blog-post__author">Autor: {post.data.author}</p>
-              </div>
-              <p class="blog-post__preview">{post.preview}</p>
+      {posts.map((post) => (
+        <a href={import.meta.env.BASE_URL + "/blog/" + post.data.slug}>
+          <div
+            class="blog-post-container"
+            data-categories={post.data.categories.join(",")}
+          >
+            <Image
+              class="blog-post__image"
+              alt={post.data.slug}
+              width="100"
+              height="200"
+              src={import.meta.env.BASE_URL + post.data.img_url}
+            />
+            <div>
+              <h3 class="blog-post__title">{post.data.title}</h3>
+              <p class="blog-post__author">Autor: {post.data.author}</p>
             </div>
-          </a>
-        ))
-      }
+            <p class="blog-post__preview">{post.preview}</p>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 </Layout>
@@ -93,13 +91,12 @@ const posts = allPosts.map((post) => ({
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const categoryButtons = document.querySelectorAll(
-      ".all-blog-posts-page__categories .secondary-button"
+      ".all-blog-posts-page__categories .secondary-button",
     );
     const blogPosts = document.querySelectorAll(".blog-post-container");
     const allCategoryButton = document.querySelector(
-      'button[data-category="all"]'
+      'button[data-category="all"]',
     );
-
 
     const activeCategories = new Set();
     const blogPostMap = new Map();
@@ -120,7 +117,7 @@ const posts = allPosts.map((post) => ({
         if (category === "all") {
           activeCategories.clear();
           categoryButtons.forEach((btn) =>
-            btn.classList.remove("secondary-button--active")
+            btn.classList.remove("secondary-button--active"),
           );
           button.classList.add("secondary-button--active");
         } else {
